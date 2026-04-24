@@ -1,0 +1,28 @@
+"""
+Snakemake pipeline: WGS analysis of experimental evolution lines.
+Illumina short-read: QC → alignment → variant calling → VQSR
+
+Usage:
+    snakemake --cores 16 --configfile config.yaml
+"""
+
+configfile: "config.yaml"
+
+SAMPLES = config["samples"]
+SPECIES = config["species"]
+REF = config["reference_genomes"]
+
+rule all:
+    input:
+        expand("results/qc/{sample}_fastqc.html", sample=SAMPLES),
+        expand("results/bam/{sample}.markdup.bam", sample=SAMPLES),
+        expand("results/vcf/{sample}.g.vcf.gz", sample=SAMPLES),
+        "results/vcf/joint_genotyped.vcf.gz",
+        "results/vcf/filtered.vqsr.vcf.gz",
+        "results/multiqc/multiqc_report.html",
+
+
+include: "rules/qc.smk"
+include: "rules/alignment.smk"
+include: "rules/variant_calling.smk"
+include: "rules/sv_calling.smk"

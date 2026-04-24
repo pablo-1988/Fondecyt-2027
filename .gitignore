@@ -1,0 +1,70 @@
+# Raw sequencing data
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bam.bai
+*.sam
+*.cram
+*.vcf
+*.vcf.gz
+*.bcf
+*.gvcf
+
+# Processed / intermediate data
+data/raw/
+data/processed/
+**/data/raw/
+**/data/processed/
+
+# Nanopore
+*.pod5
+*.fast5
+*.blow5
+
+# Large reference files
+*.fasta
+*.fa
+*.fna
+*.gbk
+*.gff
+*.gff3
+*.gtf
+**/reference_genomes/*.fa
+**/reference_genomes/*.fasta
+
+# Model weights (large binary files)
+*.h5
+*.pt
+*.pth
+*.ckpt
+objective_4_deep_learning/models/*.pkl
+objective_4_deep_learning/models/*.joblib
+
+# Logs and temporaries
+*.log
+*.tmp
+*.temp
+logs/
+.snakemake/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# R temporaries
+.Rhistory
+.RData
+.Rproj.user/
+*.Rout
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Credentials and secrets
+*.env
+.env
+secrets/
